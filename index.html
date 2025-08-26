@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KODAK Digital Single Vision Lenses</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="demo-container">
+        <!-- Desktop View -->
+        <div class="desktop-view">
+            <!-- Left Panel - Standard Lenses -->
+            <div class="lens-panel standard-panel">
+                <div class="panel-label">Standard Lenses</div>
+                <div class="image-wrapper">
+                    <img class="background-image" id="standard-bg" alt="Standard lens view">
+                    <div class="grid-overlay" id="standard-grid"></div>
+                </div>
+            </div>
+
+            <!-- Right Panel - KODAK Lenses -->
+            <div class="lens-panel kodak-panel">
+                <div class="panel-label">KODAK Digital Single Vision Lenses</div>
+                <div class="image-wrapper">
+                    <img class="background-image" id="kodak-bg" alt="KODAK lens view">
+                    <div class="grid-overlay" id="kodak-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile View -->
+        <div class="mobile-view">
+            <div class="mobile-container">
+                <!-- Side Labels -->
+                <div class="mobile-label left-label">Standard Lenses</div>
+                <div class="mobile-label right-label">KODAK Lenses</div>
+                
+                <!-- Comparison Slider Container -->
+                <div class="comparison-slider">
+                    <!-- Standard Lens (Left/Bottom Layer) -->
+                    <div class="comparison-image standard-image">
+                        <img class="background-image" id="mobile-standard-bg" alt="Standard lens view">
+                        <div class="grid-overlay" id="mobile-standard-grid"></div>
+                    </div>
+                    
+                    <!-- KODAK Lens (Right/Top Layer) -->
+                    <div class="comparison-image kodak-image">
+                        <img class="background-image" id="mobile-kodak-bg" alt="KODAK lens view">
+                        <div class="grid-overlay" id="mobile-kodak-grid"></div>
+                    </div>
+                    
+                    <!-- Slider Handle -->
+                    <div class="slider-handle" id="slider-handle">
+                        <div class="slider-button">
+                            <svg width="40" height="40" viewBox="0 0 40 40">
+                                <circle cx="20" cy="20" r="19" fill="#FFA500" stroke="#fff" stroke-width="2"/>
+                                <path d="M15 20 L25 14 L25 26 Z" fill="#fff"/>
+                                <path d="M25 20 L15 14 L15 26 Z" fill="#fff"/>
+                            </svg>
+                        </div>
+                        <div class="slider-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- Grid Toggle -->
+            <div class="control-item">
+                <div class="toggle-switch" id="grid-toggle">
+                    <div class="toggle-option off active">OFF</div>
+                    <div class="toggle-option on">ON</div>
+                    <div class="toggle-slider"></div>
+                </div>
+                <div class="control-label">Grid</div>
+            </div>
+
+            <!-- Prescription Selector -->
+            <div class="control-item">
+                <div class="prescription-display" id="prescription-display">
+                    <div class="prescription-value">-400</div>
+                    <div class="prescription-options">
+                        <div class="prescription-option" data-value="-800">-800</div>
+                        <div class="prescription-option" data-value="-600">-600</div>
+                        <div class="prescription-option active" data-value="-400">-400</div>
+                        <div class="prescription-option" data-value="-200">-200</div>
+                        <div class="prescription-option" data-value="000">000</div>
+                        <div class="prescription-option" data-value="+200">+200</div>
+                        <div class="prescription-option" data-value="+400">+400</div>
+                        <div class="prescription-option" data-value="+600">+600</div>
+                        <div class="prescription-option" data-value="+800">+800</div>
+                    </div>
+                </div>
+                <div class="control-label">Prescription</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

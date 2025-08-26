@@ -1,0 +1,478 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #000;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.demo-container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Desktop View */
+.desktop-view {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 120px);
+    position: relative;
+}
+
+.lens-panel {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.panel-label {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 24px;
+    font-weight: 300;
+    text-align: center;
+    z-index: 10;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+.standard-panel {
+    border-right: 3px solid #000;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.15) 0px,
+        rgba(255, 255, 255, 0.15) 1px,
+        transparent 1px,
+        transparent 40px
+    ),
+    repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.15) 0px,
+        rgba(255, 255, 255, 0.15) 1px,
+        transparent 1px,
+        transparent 40px
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.grid-overlay.active {
+    opacity: 1;
+}
+
+/* Pink/purple grid for distortion effect */
+.grid-overlay.distorted {
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 100, 200, 0.3) 0px,
+        rgba(255, 100, 200, 0.3) 1px,
+        transparent 1px,
+        transparent 40px
+    ),
+    repeating-linear-gradient(
+        90deg,
+        rgba(255, 100, 200, 0.3) 0px,
+        rgba(255, 100, 200, 0.3) 1px,
+        transparent 1px,
+        transparent 40px
+    );
+}
+
+/* Mobile View */
+.mobile-view {
+    display: none;
+    width: 100%;
+    height: calc(100vh - 120px);
+    position: relative;
+}
+
+.mobile-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.mobile-label {
+    position: absolute;
+    color: white;
+    font-size: 14px;
+    font-weight: 300;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 5px;
+}
+
+.left-label {
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.right-label {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Comparison Slider for Mobile */
+.comparison-slider {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.comparison-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.comparison-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.standard-image {
+    z-index: 1;
+}
+
+.kodak-image {
+    z-index: 2;
+    clip-path: inset(0 0 0 50%);
+    transition: clip-path 0.1s ease-out;
+}
+
+.slider-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    z-index: 30;
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.slider-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.slider-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 31;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+    pointer-events: none;
+}
+
+.slider-handle:hover .slider-button svg circle,
+.slider-handle.dragging .slider-button svg circle {
+    fill: #FFB700;
+}
+
+.slider-handle.dragging {
+    cursor: grabbing;
+}
+
+/* Controls */
+.controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 40px;
+    z-index: 100;
+}
+
+.control-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-label {
+    color: white;
+    font-size: 14px;
+    font-weight: 300;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    width: 120px;
+    height: 50px;
+    background: white;
+    border-radius: 25px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    border: 3px solid #FFA500;
+}
+
+.toggle-option {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #999;
+    z-index: 2;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.toggle-option.active {
+    color: #333;
+}
+
+.toggle-slider {
+    position: absolute;
+    width: 50%;
+    height: calc(100% - 10px);
+    background: #FFA500;
+    border-radius: 20px;
+    top: 5px;
+    left: 5px;
+    transition: transform 0.3s ease;
+    z-index: 1;
+}
+
+.toggle-switch.on .toggle-slider {
+    transform: translateX(calc(100% - 10px));
+}
+
+.toggle-switch.on .toggle-option.on {
+    color: #333;
+}
+
+.toggle-switch.on .toggle-option.off {
+    color: #999;
+}
+
+.toggle-switch:not(.on) .toggle-option.off {
+    color: #333;
+}
+
+.toggle-switch:not(.on) .toggle-option.on {
+    color: #999;
+}
+
+/* Prescription Display */
+.prescription-display {
+    width: 140px;
+    height: 50px;
+    background: white;
+    border-radius: 25px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    border: 3px solid #FFA500;
+    overflow: visible;
+}
+
+.prescription-value {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    position: relative;
+    z-index: 2;
+}
+
+.prescription-options {
+    position: absolute;
+    bottom: 100%;
+    left: -3px;
+    right: -3px;
+    background: white;
+    border: 3px solid #FFA500;
+    border-radius: 15px;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    margin-bottom: 10px;
+}
+
+.prescription-display.active .prescription-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-10px);
+}
+
+.prescription-option {
+    padding: 8px 20px;
+    font-size: 16px;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.prescription-option:hover {
+    background: #FFA500;
+    color: white;
+}
+
+.prescription-option.active {
+    background: #FFA500;
+    color: white;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .desktop-view {
+        display: none;
+    }
+    
+    .mobile-view {
+        display: block;
+    }
+    
+    .panel-label {
+        font-size: 16px;
+        top: 10px;
+    }
+    
+    .controls {
+        bottom: 20px;
+        gap: 20px;
+    }
+    
+    .toggle-switch {
+        width: 100px;
+        height: 40px;
+    }
+    
+    .toggle-option {
+        font-size: 14px;
+    }
+    
+    .prescription-display {
+        width: 120px;
+        height: 40px;
+    }
+    
+    .prescription-value {
+        font-size: 20px;
+    }
+    
+    .control-label {
+        font-size: 12px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+    .controls {
+        gap: 15px;
+        bottom: 15px;
+    }
+    
+    .toggle-switch {
+        width: 90px;
+        height: 36px;
+    }
+    
+    .prescription-display {
+        width: 100px;
+        height: 36px;
+    }
+    
+    .prescription-value {
+        font-size: 18px;
+    }
+}
+
+/* Loading state */
+.loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.background-image {
+    animation: fadeIn 0.5s ease;
+}
